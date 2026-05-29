@@ -1,0 +1,11 @@
+[
+  {
+    "finding_id": "SNOW-SAMPLE-001",
+    "source": "snowflake_security",
+    "system": "analytics_warehouse",
+    "control_id": "SCP-DATA-001",
+    "severity": "medium",
+    "status": "open"
+  }
+]
+

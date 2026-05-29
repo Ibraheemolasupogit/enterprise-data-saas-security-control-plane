@@ -1,0 +1,17 @@
+source_systems:
+  - id: saas_posture
+    display_name: SaaS Posture Findings
+    connector_type: offline_json
+    enabled: true
+    input_path: data/input/saas_findings.json
+  - id: snowflake_security
+    display_name: Snowflake Security Findings
+    connector_type: offline_json
+    enabled: true
+    input_path: data/input/snowflake_findings.json
+  - id: iam_governance
+    display_name: IAM Governance Findings
+    connector_type: offline_json
+    enabled: true
+    input_path: data/input/iam_findings.json
+

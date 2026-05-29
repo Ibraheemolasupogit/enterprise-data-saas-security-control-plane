@@ -1,0 +1,13 @@
+[
+  {
+    "source": "snowflake_security",
+    "source_finding_id": "SNOW-001",
+    "system": "analytics_warehouse",
+    "category": "data_platform_monitoring",
+    "severity": "medium",
+    "title": "Data platform monitoring control requires review",
+    "owner": "data-platform-security",
+    "evidence_status": "current"
+  }
+]
+

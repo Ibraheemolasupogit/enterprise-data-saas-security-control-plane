@@ -1,0 +1,5 @@
+finding_id,source,system,domain,control_id,severity,status,owner,evidence_status
+SAAS-SAMPLE-001,saas_posture,crm_platform,SaaS Security,SCP-SaaS-001,high,open,security-control-plane-triage,partial
+SNOW-SAMPLE-001,snowflake_security,analytics_warehouse,Data Platform Security,SCP-DATA-001,medium,open,data-platform-security,current
+IAM-SAMPLE-001,iam_governance,identity_provider,Identity Governance,SCP-IAM-001,high,open,iam-governance,missing
+

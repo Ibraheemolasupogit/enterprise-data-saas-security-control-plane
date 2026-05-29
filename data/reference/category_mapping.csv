@@ -1,0 +1,6 @@
+source_category,normalised_domain,default_control_id
+administrative_access,SaaS Security,SCP-SaaS-001
+data_platform_monitoring,Data Platform Security,SCP-DATA-001
+privileged_access_review,Identity Governance,SCP-IAM-001
+evidence_gap,Compliance Evidence,SCP-EVID-001
+

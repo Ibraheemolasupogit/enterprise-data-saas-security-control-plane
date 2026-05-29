@@ -1,0 +1,24 @@
+[
+  {
+    "finding_id": "SAAS-TEST-001",
+    "source": "saas_posture",
+    "system": "crm_platform",
+    "domain": "SaaS Security",
+    "severity": "high"
+  },
+  {
+    "finding_id": "SNOW-TEST-001",
+    "source": "snowflake_security",
+    "system": "analytics_warehouse",
+    "domain": "Data Platform Security",
+    "severity": "medium"
+  },
+  {
+    "finding_id": "IAM-TEST-001",
+    "source": "iam_governance",
+    "system": "identity_provider",
+    "domain": "Identity Governance",
+    "severity": "high"
+  }
+]
+

@@ -1,0 +1,11 @@
+[
+  {
+    "finding_id": "SAAS-SAMPLE-001",
+    "source": "saas_posture",
+    "system": "crm_platform",
+    "control_id": "SCP-SaaS-001",
+    "severity": "high",
+    "status": "open"
+  }
+]
+

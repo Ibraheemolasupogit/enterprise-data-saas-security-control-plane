@@ -1,0 +1,13 @@
+[
+  {
+    "source": "iam_governance",
+    "source_finding_id": "IAM-001",
+    "system": "identity_provider",
+    "category": "privileged_access_review",
+    "severity": "high",
+    "title": "Privileged access review evidence is incomplete",
+    "owner": "iam-governance",
+    "evidence_status": "missing"
+  }
+]
+

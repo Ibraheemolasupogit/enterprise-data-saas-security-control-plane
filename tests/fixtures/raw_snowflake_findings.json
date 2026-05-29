@@ -1,0 +1,10 @@
+[
+  {
+    "source": "snowflake_security",
+    "source_finding_id": "SNOW-TEST-001",
+    "system": "analytics_warehouse",
+    "category": "data_platform_monitoring",
+    "severity": "medium"
+  }
+]
+

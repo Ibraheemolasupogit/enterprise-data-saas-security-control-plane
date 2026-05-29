@@ -1,0 +1,11 @@
+frameworks:
+  - CIS
+  - NIST CSF
+  - ISO 27001
+  - Financial Services Controls
+
+mapping_strategy:
+  default_status: unmapped
+  require_control_owner: true
+  require_evidence_reference: true
+

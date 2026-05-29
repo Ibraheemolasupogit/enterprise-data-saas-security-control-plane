@@ -1,0 +1,9 @@
+sla_days:
+  critical: 7
+  high: 14
+  medium: 30
+  low: 60
+
+default_owner: security-control-plane-triage
+exception_review_days: 90
+

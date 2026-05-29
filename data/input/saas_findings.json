@@ -1,0 +1,13 @@
+[
+  {
+    "source": "saas_posture",
+    "source_finding_id": "SAAS-001",
+    "system": "crm_platform",
+    "category": "administrative_access",
+    "severity": "high",
+    "title": "Excessive SaaS administrative privileges",
+    "owner": "security-control-plane-triage",
+    "evidence_status": "partial"
+  }
+]
+

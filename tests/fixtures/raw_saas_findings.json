@@ -1,0 +1,10 @@
+[
+  {
+    "source": "saas_posture",
+    "source_finding_id": "SAAS-TEST-001",
+    "system": "crm_platform",
+    "category": "administrative_access",
+    "severity": "high"
+  }
+]
+

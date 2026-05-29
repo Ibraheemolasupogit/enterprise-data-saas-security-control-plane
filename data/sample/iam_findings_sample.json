@@ -1,0 +1,11 @@
+[
+  {
+    "finding_id": "IAM-SAMPLE-001",
+    "source": "iam_governance",
+    "system": "identity_provider",
+    "control_id": "SCP-IAM-001",
+    "severity": "high",
+    "status": "open"
+  }
+]
+

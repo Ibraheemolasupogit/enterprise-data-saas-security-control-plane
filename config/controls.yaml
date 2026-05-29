@@ -1,0 +1,18 @@
+controls:
+  - control_id: SCP-SaaS-001
+    domain: SaaS Security
+    title: Administrative access is reviewed and justified
+    criticality: high
+  - control_id: SCP-DATA-001
+    domain: Data Platform Security
+    title: Sensitive data access is monitored and governed
+    criticality: high
+  - control_id: SCP-IAM-001
+    domain: Identity Governance
+    title: Privileged access is periodically reviewed
+    criticality: high
+  - control_id: SCP-EVID-001
+    domain: Compliance Evidence
+    title: Control evidence is complete, current, and traceable
+    criticality: medium
+

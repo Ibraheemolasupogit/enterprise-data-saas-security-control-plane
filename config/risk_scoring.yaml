@@ -1,0 +1,17 @@
+severity_weights:
+  critical: 10
+  high: 8
+  medium: 5
+  low: 2
+
+business_impact_weights:
+  regulated_data: 3
+  privileged_access: 3
+  external_exposure: 2
+  evidence_gap: 1
+
+remediation_modifiers:
+  overdue: 2
+  owner_missing: 2
+  accepted_risk: -2
+
