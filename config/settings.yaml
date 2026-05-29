@@ -7,6 +7,13 @@ runtime:
   use_offline_samples_only: true
   external_api_access_enabled: false
 
+offline_sources:
+  - source: saas_posture
+    input_path: data/input/saas_findings.json
+  - source: snowflake_security
+    input_path: data/input/snowflake_findings.json
+  - source: iam_governance
+    input_path: data/input/iam_findings.json
+
 logging:
   level: INFO
-
