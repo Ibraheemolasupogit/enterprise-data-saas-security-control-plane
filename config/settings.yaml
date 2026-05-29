@@ -2,6 +2,7 @@ project:
   name: enterprise-data-saas-security-control-plane
   environment: local
   storage_path: data/local/security_control_plane.sqlite
+  database_url: sqlite:///data/local/security_control_plane.sqlite
 
 runtime:
   use_offline_samples_only: true
