@@ -1,0 +1,61 @@
+# Remediation Plan
+
+## Remediation Tracker
+
+| Finding ID | Title | Severity | Risk Score | Owner | Status | Due Date | SLA Status |
+|---|---|---|---:|---|---|---|---|
+{% for item in remediation_tracker %}
+| {{ item.finding_id }} | {{ item.title }} | {{ item.severity }} | {{ item.risk_score }} | {{ item.remediation_owner }} | {{ item.status }} | {{ item.due_date or "No Due Date" }} | {{ item.sla_status }} |
+{% else %}
+| No remediation items |  |  | 0 |  |  |  |  |
+{% endfor %}
+
+## Findings By Owner
+
+| Owner | Finding Count |
+|---|---:|
+{% for row in findings_by_owner %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% else %}
+| No data | 0 |
+{% endfor %}
+
+## Findings By SLA Status
+
+| SLA Status | Finding Count |
+|---|---:|
+{% for row in findings_by_sla_status %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% else %}
+| No data | 0 |
+{% endfor %}
+
+## Overdue Findings
+
+| Finding ID | Title | Owner | Risk Score |
+|---|---|---|---:|
+{% for item in overdue_findings %}
+| {{ item.finding_id }} | {{ item.title }} | {{ item.remediation_owner }} | {{ item.risk_score }} |
+{% else %}
+| No overdue findings |  |  | 0 |
+{% endfor %}
+
+## Due Soon Findings
+
+| Finding ID | Title | Owner | Due Date |
+|---|---|---|---|
+{% for item in due_soon_findings %}
+| {{ item.finding_id }} | {{ item.title }} | {{ item.remediation_owner }} | {{ item.due_date }} |
+{% else %}
+| No findings due soon |  |  |  |
+{% endfor %}
+
+## Priority Remediation List
+
+| Finding ID | Title | Severity | Risk Score | Recommendation |
+|---|---|---|---:|---|
+{% for item in priority_remediation %}
+| {{ item.finding_id }} | {{ item.title }} | {{ item.severity }} | {{ item.risk_score }} | {{ item.recommendation or "No recommendation provided" }} |
+{% else %}
+| No findings |  |  | 0 |  |
+{% endfor %}

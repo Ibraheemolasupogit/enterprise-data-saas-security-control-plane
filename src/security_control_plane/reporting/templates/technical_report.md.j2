@@ -1,0 +1,71 @@
+# Technical Report
+
+## All Findings
+
+| Finding ID | Title | Severity | Risk Score | Source Domain | Source Repo | Category | Status |
+|---|---|---|---:|---|---|---|---|
+{% for finding in findings %}
+| {{ finding.finding_id }} | {{ finding.title }} | {{ finding.severity }} | {{ finding.risk_score }} | {{ finding.source_domain }} | {{ finding.source_repo }} | {{ finding.category }} | {{ finding.status }} |
+{% else %}
+| No findings |  |  | 0 |  |  |  |  |
+{% endfor %}
+
+## Findings Grouped By Source Domain
+
+| Source Domain | Finding Count |
+|---|---:|
+{% for row in findings_by_source_domain %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% else %}
+| No data | 0 |
+{% endfor %}
+
+## Findings Grouped By Severity
+
+| Severity | Finding Count |
+|---|---:|
+{% for row in findings_by_severity %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% else %}
+| No data | 0 |
+{% endfor %}
+
+## Findings Grouped By Category
+
+| Category | Finding Count |
+|---|---:|
+{% for row in findings_by_category %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% else %}
+| No data | 0 |
+{% endfor %}
+
+## High-Risk Technical Findings
+
+| Finding ID | Title | Severity | Risk Score | Resource ID | Evidence Score | Recommendation |
+|---|---|---|---:|---|---:|---|
+{% for finding in high_risk_findings %}
+| {{ finding.finding_id }} | {{ finding.title }} | {{ finding.severity }} | {{ finding.risk_score }} | {{ finding.resource_id }} | {{ finding.evidence_completeness_score }} | {{ finding.recommendation }} |
+{% else %}
+| No high-risk findings |  |  | 0 |  | 0 |  |
+{% endfor %}
+
+## Evidence And Control Fields
+
+| Finding ID | CIS Control | NIST Category | ISO Domain | Evidence Score |
+|---|---|---|---|---:|
+{% for finding in findings %}
+| {{ finding.finding_id }} | {{ finding.cis_control or "Unmapped" }} | {{ finding.nist_category or "Unmapped" }} | {{ finding.iso_domain or "Unmapped" }} | {{ finding.evidence_completeness_score }} |
+{% else %}
+| No findings |  |  |  | 0 |
+{% endfor %}
+
+## Recommendations
+
+| Finding ID | Recommendation |
+|---|---|
+{% for finding in findings %}
+| {{ finding.finding_id }} | {{ finding.recommendation or "No recommendation provided" }} |
+{% else %}
+| No findings |  |
+{% endfor %}

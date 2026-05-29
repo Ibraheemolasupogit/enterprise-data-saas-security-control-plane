@@ -19,6 +19,7 @@ def test_cli_app_import_smoke() -> None:
 def test_pipeline_orchestration_uses_temporary_outputs_and_sqlite(tmp_path) -> None:
     database_path = tmp_path / "pipeline.sqlite"
     output_dir = tmp_path / "outputs"
+    report_dir = tmp_path / "reports"
     settings_path = tmp_path / "settings.yaml"
     settings_path.write_text(
         "\n".join(
@@ -31,6 +32,11 @@ def test_pipeline_orchestration_uses_temporary_outputs_and_sqlite(tmp_path) -> N
                 "runtime:",
                 "  use_offline_samples_only: true",
                 "  external_api_access_enabled: false",
+                "reports:",
+                f"  executive_summary_path: {report_dir / 'executive_summary.md'}",
+                f"  technical_report_path: {report_dir / 'technical_report.md'}",
+                f"  remediation_plan_path: {report_dir / 'remediation_plan.md'}",
+                f"  compliance_evidence_pack_path: {report_dir / 'compliance_evidence_pack.md'}",
                 "offline_sources:",
                 "  - source: saas_posture",
                 f"    input_path: {ROOT / 'data/input/saas_findings.json'}",
@@ -48,12 +54,22 @@ def test_pipeline_orchestration_uses_temporary_outputs_and_sqlite(tmp_path) -> N
     assert summary["finding_count"] == 3
     assert summary["saved_finding_count"] == 3
     assert sorted(Path(path).name for path in summary["exported_files"]) == [
+        "compliance_evidence_pack.md",
         "control_mapping_summary.csv",
+        "executive_summary.md",
+        "remediation_plan.md",
         "remediation_tracker.csv",
         "risk_score_summary.csv",
+        "technical_report.md",
         "unified_findings.csv",
         "unified_findings.json",
     ]
+    assert set(summary["generated_reports"]) == {
+        "executive_summary",
+        "technical_report",
+        "remediation_plan",
+        "compliance_evidence_pack",
+    }
     assert (output_dir / "unified_findings.json").exists()
 
     exported_findings = json.loads((output_dir / "unified_findings.json").read_text(encoding="utf-8"))

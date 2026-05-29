@@ -19,3 +19,9 @@ offline_sources:
 
 logging:
   level: INFO
+
+reports:
+  executive_summary_path: reports/executive_summary.md
+  technical_report_path: reports/technical_report.md
+  remediation_plan_path: reports/remediation_plan.md
+  compliance_evidence_pack_path: reports/compliance_evidence_pack.md

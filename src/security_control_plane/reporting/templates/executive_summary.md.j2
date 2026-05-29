@@ -1,0 +1,49 @@
+# Executive Summary
+
+## Project
+
+{{ project_name }}
+
+## Scan Run Summary
+
+| Field | Value |
+|---|---:|
+| Findings Processed | {{ scan_summary.get("finding_count", risk_summary.total_findings) }} |
+| Findings Saved | {{ scan_summary.get("saved_finding_count", "N/A") }} |
+| Output Directory | {{ scan_summary.get("output_dir", "N/A") }} |
+
+## Executive KPIs
+
+| Metric | Value |
+|---|---:|
+| Total Findings | {{ risk_summary.total_findings }} |
+| Open Findings | {{ risk_summary.open_findings }} |
+| Critical Findings | {{ risk_summary.critical_findings }} |
+| High Findings | {{ risk_summary.high_findings }} |
+| Average Risk Score | {{ risk_summary.average_risk_score }} |
+| Average Evidence Completeness | {{ average_evidence_completeness }} |
+| Overdue Findings | {{ overdue_findings | length }} |
+
+## Risk By Source Domain
+
+| Source Domain | Finding Count | Average Risk Score | Risk Rating |
+|---|---:|---:|---|
+{% for row in risk_by_source_domain %}
+| {{ row.value }} | {{ row.finding_count }} | {{ row.average_risk_score }} | {{ row.risk_rating }} |
+{% else %}
+| No data | 0 | 0 | Info |
+{% endfor %}
+
+## Top 10 Risks
+
+| Finding ID | Title | Severity | Risk Score | Source Domain | Owner |
+|---|---|---|---:|---|---|
+{% for finding in top_10_risks %}
+| {{ finding.finding_id }} | {{ finding.title }} | {{ finding.severity }} | {{ finding.risk_score }} | {{ finding.source_domain }} | {{ finding.remediation_owner }} |
+{% else %}
+| No findings |  |  | 0 |  |  |
+{% endfor %}
+
+## Executive Interpretation
+
+{{ executive_interpretation }}

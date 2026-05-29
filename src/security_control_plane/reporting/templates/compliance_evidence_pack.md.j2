@@ -1,0 +1,69 @@
+# Compliance Evidence Pack
+
+## Audit Note
+
+All data in this evidence pack is offline sample data generated from local JSON and CSV files. No live SaaS, Snowflake, Salesforce, Dataiku, GitHub, Microsoft Graph, or external API connections were used.
+
+## CIS Control Mapping Summary
+
+| CIS Control | Finding Count | Average Risk Score |
+|---|---:|---:|
+{% for row in cis_summary %}
+| {{ row.cis_control }} | {{ row.finding_count }} | {{ row.average_risk_score }} |
+{% else %}
+| No data | 0 | 0 |
+{% endfor %}
+
+## NIST Category Mapping Summary
+
+| NIST Category | Finding Count | Average Risk Score |
+|---|---:|---:|
+{% for row in nist_summary %}
+| {{ row.nist_category }} | {{ row.finding_count }} | {{ row.average_risk_score }} |
+{% else %}
+| No data | 0 | 0 |
+{% endfor %}
+
+## ISO Domain Mapping Summary
+
+| ISO Domain | Finding Count | Average Risk Score |
+|---|---:|---:|
+{% for row in iso_summary %}
+| {{ row.iso_domain }} | {{ row.finding_count }} | {{ row.average_risk_score }} |
+{% else %}
+| No data | 0 | 0 |
+{% endfor %}
+
+## Control Mapping Summary
+
+| CIS Control | NIST Category | ISO Domain | Severity | Finding Count | Average Risk Score |
+|---|---|---|---|---:|---:|
+{% for row in control_mapping_summary %}
+| {{ row.cis_control }} | {{ row.nist_category }} | {{ row.iso_domain }} | {{ row.severity }} | {{ row.finding_count }} | {{ row.average_risk_score }} |
+{% else %}
+| No mappings |  |  |  | 0 | 0 |
+{% endfor %}
+
+## Unmapped Findings
+
+| Finding ID | Title | Severity | Source Domain |
+|---|---|---|---|
+{% for finding in unmapped_findings %}
+| {{ finding.finding_id }} | {{ finding.title }} | {{ finding.severity }} | {{ finding.source_domain }} |
+{% else %}
+| No unmapped findings |  |  |  |
+{% endfor %}
+
+## Evidence Completeness Summary
+
+Average evidence completeness score: **{{ average_evidence_completeness }}**
+
+## Findings With Weak Or Missing Evidence
+
+| Finding ID | Title | Evidence Score | Resource ID | Recommendation | Owner |
+|---|---|---:|---|---|---|
+{% for finding in weak_evidence_findings %}
+| {{ finding.finding_id }} | {{ finding.title }} | {{ finding.evidence_completeness_score }} | {{ finding.resource_id or "Missing" }} | {{ finding.recommendation or "Missing" }} | {{ finding.remediation_owner or "Unassigned" }} |
+{% else %}
+| No weak evidence findings |  | 0 |  |  |  |
+{% endfor %}

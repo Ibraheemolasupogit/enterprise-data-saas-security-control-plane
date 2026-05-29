@@ -16,6 +16,7 @@ from security_control_plane.reporting.csv_exporter import (
     export_unified_findings_csv,
 )
 from security_control_plane.reporting.json_exporter import export_unified_findings_json
+from security_control_plane.reporting.markdown_reporter import generate_markdown_reports
 from security_control_plane.scoring.evidence_scorer import calculate_evidence_completeness_score
 from security_control_plane.scoring.risk_scorer import (
     build_risk_score_summary_rows,
@@ -82,6 +83,20 @@ def run_pipeline(
         "remediation_tracker": remediation_tracker,
         "exported_files": [str(path) for path in exported_files],
     }
+    generated_reports = generate_markdown_reports(
+        findings=enriched_findings,
+        risk_summary=risk_summary,
+        risk_score_summary=risk_score_summary,
+        control_mapping_summary=control_mapping_summary,
+        remediation_tracker=remediation_tracker,
+        report_paths=_report_paths_from_settings(settings),
+        project_name=str(project_settings.get("name", "enterprise-data-saas-security-control-plane")),
+        scan_summary=run_summary,
+    )
+    run_summary["generated_reports"] = {
+        report_name: str(path) for report_name, path in generated_reports.items()
+    }
+    run_summary["exported_files"].extend(str(path) for path in generated_reports.values())
     print_run_summary(run_summary)
     return run_summary
 
@@ -118,6 +133,8 @@ def print_run_summary(run_summary: dict[str, Any]) -> None:
     print(f"Average risk score: {risk_summary['average_risk_score']}")
     print(f"Risk rating: {risk_summary['risk_rating']}")
     print(f"Output directory: {run_summary['output_dir']}")
+    if run_summary.get("generated_reports"):
+        print(f"Markdown reports generated: {len(run_summary['generated_reports'])}")
 
 
 def _database_url_from_settings(project_settings: dict[str, Any]) -> str:
@@ -141,3 +158,24 @@ def _ensure_sqlite_parent_exists(database_url: str) -> None:
         return
 
     Path(database_path).parent.mkdir(parents=True, exist_ok=True)
+
+
+def _report_paths_from_settings(settings: dict[str, Any]) -> dict[str, Path]:
+    reports_settings = settings.get("reports", {})
+    return {
+        "executive_summary": Path(
+            reports_settings.get("executive_summary_path", "reports/executive_summary.md")
+        ),
+        "technical_report": Path(
+            reports_settings.get("technical_report_path", "reports/technical_report.md")
+        ),
+        "remediation_plan": Path(
+            reports_settings.get("remediation_plan_path", "reports/remediation_plan.md")
+        ),
+        "compliance_evidence_pack": Path(
+            reports_settings.get(
+                "compliance_evidence_pack_path",
+                "reports/compliance_evidence_pack.md",
+            )
+        ),
+    }
