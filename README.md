@@ -1,139 +1,176 @@
 # Enterprise Data & SaaS Security Control Plane
 
-An enterprise-style security engineering portfolio project for unifying SaaS posture findings, data-platform security findings, identity and access governance signals, compliance evidence, and remediation tracking into one control plane.
+Offline portfolio MVP for an enterprise-style security control plane that unifies SaaS posture findings, data-platform findings, IAM governance findings, compliance evidence, remediation tracking, reports, and dashboard views.
 
-This repository is intentionally starting with **Milestone 1 only**: a production-style project skeleton, offline sample data, configuration placeholders, documentation scaffolding, dashboard entry points, and test structure. Connectors and live integrations are planned but are not implemented yet.
+This is a capstone security engineering project. It is designed to look and feel like the first production-quality slice of a larger platform, while staying honest about scope: all data is local sample data, all integrations are offline, and no real tenant, customer, credential, or production system is connected.
 
-## Problem
+## What Problem It Solves
 
-Enterprise security teams often receive configuration, access, and control findings from many disconnected places:
+Enterprise security teams rarely get one clean view of control risk. SaaS platforms, data warehouses, IAM systems, evidence repositories, and remediation trackers often produce separate exports with different schemas and ownership models.
 
-- SaaS platforms such as Salesforce, collaboration tools, and business applications
-- Data platforms such as Snowflake and analytics environments
-- Identity providers, privileged access workflows, and access review processes
-- Compliance evidence repositories, spreadsheets, ticket queues, and audit exports
+That fragmentation makes it hard to answer practical security questions:
 
-Each source may expose risk differently. One system may report excessive privileges, another may report weak logging, another may report missing evidence, and another may track overdue remediation. Without a unified model, teams struggle to answer basic security questions:
+- Which control gaps matter most across SaaS, IAM, and data platforms?
+- Which findings are open, ownerless, overdue, or weakly evidenced?
+- Which risks map to CIS, NIST, ISO-style, or financial-services control themes?
+- Which business or platform domains carry the highest concentration of risk?
+- Which outputs can security leaders, auditors, engineers, and control owners all use?
 
-- Which systems have the highest control risk?
-- Which findings affect regulated or sensitive data?
-- Which risks map to CIS, NIST, ISO-style, or financial-services controls?
-- Which remediation items are overdue or ownerless?
-- Which evidence is audit-ready, incomplete, stale, or missing?
-
-This project is designed to show how a Data Security Engineer can build a modular control plane that brings those signals together.
+This project models a unified control plane for those questions.
 
 ## Why A Unified Control Plane Matters
 
-Fragmented SaaS, IAM, and data-platform findings create blind spots. A SaaS misconfiguration may be low severity on its own, but the risk changes if the same business unit also has excessive admin access, missing Snowflake monitoring, and weak evidence quality.
+A SaaS misconfiguration, a Snowflake monitoring gap, and an incomplete privileged access review may look unrelated in separate tools. In a unified model, they become comparable control findings with common fields for severity, risk, ownership, evidence quality, compliance mapping, and remediation status.
 
-The control plane approach normalises findings into a shared schema, stores them in a local repository, maps them to controls, applies scoring logic, tracks remediation ownership, and produces stakeholder-ready outputs.
+The result is a security engineering workflow that can support:
+
+- Executive risk summaries
+- Technical findings analysis
+- Remediation prioritisation
+- Compliance evidence packs
+- Dashboard-ready exports
+- Future connector-based ingestion
 
 ## Architecture
 
 ```text
-SaaS Findings | Snowflake Findings | IAM Findings
+SaaS Findings + Snowflake Findings + IAM Findings
         |
         v
-Ingestion and Normalisation
+Offline Ingestion
+        |
+        v
+Normalisation + Validation
+        |
+        v
+Evidence, Risk, and Remediation Enrichment
         |
         v
 SQLite Storage
         |
         v
-Risk, Compliance, Evidence, and Remediation Engines
-        |
-        v
-Reports, Dashboard, and Evidence Pack
+CSV/JSON Exports + Markdown Reports + Streamlit Dashboard
 ```
 
-Planned components:
+See [docs/architecture.md](docs/architecture.md) and [docs/architecture_diagram.md](docs/architecture_diagram.md) for more detail.
 
-- **Ingestion**: Reads offline JSON exports and, later, API connector outputs.
-- **Connectors**: Future integration boundary for SaaS, Snowflake, Dataiku, Salesforce, IAM, and evidence systems.
-- **Normalisation**: Converts source-specific findings into one unified finding schema.
-- **Validation**: Checks required fields, severity values, owner data, evidence metadata, and control mappings.
-- **Storage**: Provides a SQLite-backed local repository for findings, controls, evidence, and remediation records.
-- **Compliance**: Maps findings to CIS, NIST, ISO-style, and financial-services control references.
-- **Scoring**: Calculates risk, evidence quality, and remediation priority.
-- **Remediation**: Tracks owners, due dates, SLA status, and closure metadata.
-- **Reporting**: Produces dashboard-ready datasets, exports, summaries, and evidence packs.
-- **Dashboard**: Streamlit interface for executive, compliance, domain, remediation, technical, and evidence views.
+## Offline MVP Workflow
 
-## Relationship To The Earlier Portfolio Repos
+The MVP runs entirely from local files:
 
-This capstone brings together concepts from four earlier security engineering projects:
+1. Read configured offline JSON inputs from `config/settings.yaml`.
+2. Route SaaS, Snowflake, and IAM sample findings.
+3. Normalise raw findings into the `UnifiedFinding` model.
+4. Validate required fields, severity, status, and risk score constraints.
+5. Enrich findings with evidence completeness and SLA status.
+6. Save enriched findings to local SQLite.
+7. Export JSON and CSV datasets.
+8. Generate markdown reports and evidence packs.
+9. Read generated CSV outputs in the Streamlit dashboard.
 
-- **SaaS Security Posture Monitor**: SaaS configuration and posture findings.
-- **Snowflake Data Platform Security Monitor**: Data-platform controls, monitoring, and platform-specific risk.
-- **Identity & Access Governance Automation**: Access reviews, privilege governance, and identity-centric risk.
-- **Compliance Evidence & Security Reporting Dashboard**: Evidence readiness, control reporting, and stakeholder dashboards.
+## Relationship To Security Domains
 
-The goal is not to duplicate those projects. The goal is to show how their outputs can be unified into a broader enterprise control plane.
+- **SaaS security posture monitoring**: Models configuration and administrative access findings from SaaS platforms.
+- **Snowflake/data-platform security**: Represents data-platform monitoring, access, and control findings.
+- **IAM governance**: Captures privileged access review, ownership, and identity-control evidence gaps.
+- **Compliance evidence**: Tracks evidence completeness, control mappings, and audit-facing outputs.
+- **Remediation tracking**: Assigns owners, SLA status, due dates, and recommendations.
+- **Dashboards**: Provides executive, technical, compliance, remediation, and evidence quality views.
 
-## MVP Scope
-
-Milestone 1 includes:
-
-- Repository structure and production-style project layout
-- Documentation placeholders for architecture, data model, controls, scoring, compliance, remediation, evidence, connectors, roadmap, and limitations
-- Configuration placeholders for source systems, controls, compliance mapping, risk scoring, and remediation SLAs
-- Offline sample data for SaaS, Snowflake, IAM, unified findings, controls, owners, and category mappings
-- Python package skeleton under `src/security_control_plane`
-- Streamlit dashboard placeholders
-- Test skeleton and fixtures
-- Script placeholders
-- GitHub Actions placeholders
-
-Milestone 1 does **not** include live API integrations, real secrets, production databases, a full pipeline, or implemented engines.
-
-## Planned Roadmap
-
-1. **Milestone 1: Project Skeleton**
-   Create the architecture, documentation, config, sample data, package layout, dashboard placeholders, tests, scripts, and CI placeholders.
-
-2. **Milestone 2: Unified Finding Schema**
-   Implement source-specific normalisers, validation rules, and schema tests for offline SaaS, Snowflake, and IAM findings.
-
-3. **Milestone 3: SQLite Repository**
-   Add storage models, migrations or schema creation, repository methods, and local query support.
-
-4. **Milestone 4: Risk And Compliance Engines**
-   Implement risk scoring, compliance mapping, evidence quality scoring, and remediation SLA calculations.
-
-5. **Milestone 5: Reporting And Dashboard**
-   Build Streamlit dashboard pages, CSV exports, evidence pack generation, and stakeholder summaries.
-
-6. **Milestone 6: Connector Strategy**
-   Add safe connector interfaces and mocked integration tests before any real external API work.
-
-## Portfolio Value
-
-This repository is designed to demonstrate security engineering skills relevant to enterprise data and SaaS security:
-
-- Translating fragmented security signals into a coherent control model
-- Designing modular Python packages for security automation
-- Building offline-first pipelines that can later support API connectors
-- Applying compliance and risk frameworks without hard-coding one vendor worldview
-- Tracking remediation in a way that is useful for engineers, control owners, and auditors
-- Producing dashboard and evidence outputs for non-technical stakeholders
-
-## Future Usage
-
-The project is not runnable end to end yet. Later milestones are expected to support workflows similar to:
+## Install
 
 ```bash
-python scripts/generate_sample_data.py
-bash scripts/run_pipeline.sh
-streamlit run dashboard/streamlit_app.py
-pytest
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
 ```
 
-For now, these commands are placeholders that document the intended operating model.
+For local module imports without installing the package:
 
-## Security Notes
+```bash
+export PYTHONPATH=src
+```
 
-- This milestone uses offline JSON and CSV sample data only.
-- No real tenant IDs, usernames, credentials, tokens, or customer identifiers are included.
-- External API integrations are intentionally out of scope for Milestone 1.
+## Run Tests
 
+```bash
+python3 -m pytest
+python3 -m ruff check .
+```
+
+## Run The Offline Pipeline
+
+```bash
+scripts/run_pipeline.sh
+```
+
+This creates local runtime artifacts in `outputs/`, `reports/`, and `data/local/`.
+
+## Run The Dashboard
+
+Run the pipeline first, then launch Streamlit:
+
+```bash
+PYTHONPATH=src streamlit run dashboard/streamlit_app.py
+```
+
+The dashboard reads generated CSV files from `outputs/`.
+
+## Generated Outputs
+
+Pipeline outputs:
+
+- `outputs/unified_findings.json`
+- `outputs/unified_findings.csv`
+- `outputs/risk_score_summary.csv`
+- `outputs/control_mapping_summary.csv`
+- `outputs/remediation_tracker.csv`
+
+Markdown reports:
+
+- `reports/executive_summary.md`
+- `reports/technical_report.md`
+- `reports/remediation_plan.md`
+- `reports/compliance_evidence_pack.md`
+
+Local database:
+
+- `data/local/security_control_plane.sqlite`
+
+Generated runtime files are intentionally ignored by Git. See [docs/sample_artifacts.md](docs/sample_artifacts.md).
+
+## Project Limitations
+
+This is an offline portfolio MVP, not a production deployment.
+
+- No live API connectors are implemented.
+- No real Microsoft Graph, Snowflake, Salesforce, Dataiku, GitHub, or SaaS API calls are made.
+- No real organisation data, tenant IDs, user data, tokens, or credentials are included.
+- SQLite is used for local persistence, not production-scale storage.
+- Risk scoring is intentionally simple and explainable.
+- Authentication, RBAC, background scheduling, and production deployment are out of scope.
+
+## Roadmap
+
+- **Phase 1: Offline MVP completed**: schema, ingestion, validation, enrichment, SQLite, exports, reports, dashboard.
+- **Phase 2: Historical storage and trend analysis**: scan history, deltas, trend charts, ageing views.
+- **Phase 3: Direct connectors**: carefully scoped API integrations with mocked tests first.
+- **Phase 4: FastAPI/PostgreSQL/Docker**: service API, production-style database, containerised deployment.
+- **Phase 5: SIEM/Power BI/Azure export**: stakeholder and operations integrations.
+- **Phase 6: Advanced analytics**: exposure-chain analysis, control correlation, prioritisation models.
+
+## Portfolio And Interview Talking Points
+
+This project demonstrates:
+
+- Security data modelling across SaaS, IAM, and data-platform domains.
+- Offline-first engineering that avoids unsafe credential or tenant handling.
+- Python package structure, Pydantic validation, SQLAlchemy storage, Typer CLI, Jinja2 reporting, and Streamlit dashboards.
+- Compliance-aware reporting mapped to CIS, NIST, ISO-style, and financial-services language.
+- Remediation logic that bridges engineering workflows and stakeholder reporting.
+- Practical judgement: the MVP is useful without pretending to be a finished enterprise platform.
+
+Strong interview framing:
+
+> "I built an offline security control plane that normalises SaaS, IAM, and data-platform findings into one schema, enriches them with evidence and remediation context, stores them locally, and produces dashboard and audit-ready outputs. The design is intentionally connector-ready, but the portfolio version avoids live APIs and real secrets."

@@ -1,6 +1,6 @@
-# Dashboard
+# Streamlit Dashboard
 
-Streamlit dashboard for the offline Enterprise Data & SaaS Security Control Plane outputs.
+Read-only dashboard for the offline Enterprise Data & SaaS Security Control Plane MVP.
 
 ## Run The Pipeline First
 
@@ -10,14 +10,18 @@ The dashboard reads generated CSV files from `outputs/`. Before launching Stream
 scripts/run_pipeline.sh
 ```
 
-This creates or refreshes:
+## Expected Files
+
+The dashboard expects:
 
 - `outputs/unified_findings.csv`
 - `outputs/risk_score_summary.csv`
 - `outputs/control_mapping_summary.csv`
 - `outputs/remediation_tracker.csv`
 
-## Launch Streamlit
+If any file is missing, the dashboard shows a warning telling the user to run the pipeline first.
+
+## Launch
 
 From the repository root:
 
@@ -25,14 +29,15 @@ From the repository root:
 PYTHONPATH=src streamlit run dashboard/streamlit_app.py
 ```
 
-## Dashboard Pages
+## Pages
 
-- Executive Overview
-- Security Domain View
-- Compliance View
-- Remediation Tracker
-- Technical Findings
-- Evidence Quality
+- **Main dashboard**: executive KPIs, top risks, risk by domain, severity counts.
+- **Executive Overview**: stakeholder summary view.
+- **Security Domain View**: SaaS, data-platform, and IAM findings with filters.
+- **Compliance View**: CIS, NIST, ISO, unmapped findings, and mapping summary.
+- **Remediation Tracker**: owner, status, SLA, overdue, and due-soon views.
+- **Technical Findings**: searchable and filterable findings table.
+- **Evidence Quality**: evidence completeness and missing-field views.
 
 ## Data Scope
 
