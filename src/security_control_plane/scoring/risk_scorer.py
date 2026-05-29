@@ -66,6 +66,35 @@ def build_risk_summary(findings: Iterable[UnifiedFinding]) -> dict[str, Any]:
     }
 
 
+def build_risk_score_summary_rows(findings: Iterable[UnifiedFinding]) -> list[dict[str, Any]]:
+    """Build export-friendly risk summary rows across common grouping dimensions."""
+
+    finding_list = list(findings)
+    rows: list[dict[str, Any]] = []
+    for dimension, field_name in (
+        ("source_domain", "source_domain"),
+        ("source_repo", "source_repo"),
+        ("severity", "severity"),
+        ("category", "category"),
+    ):
+        grouped = group_risk_by_field(finding_list, field_name)
+        rows.extend(
+            {
+                "dimension": dimension,
+                "value": value,
+                "source_domain": value if dimension == "source_domain" else None,
+                "source_repo": value if dimension == "source_repo" else None,
+                "severity": value if dimension == "severity" else None,
+                "category": value if dimension == "category" else None,
+                "finding_count": metrics["total_findings"],
+                "average_risk_score": metrics["average_risk_score"],
+                "risk_rating": metrics["risk_rating"],
+            }
+            for value, metrics in grouped.items()
+        )
+    return rows
+
+
 def group_risk_by_field(findings: Iterable[UnifiedFinding], field_name: str) -> dict[str, dict[str, Any]]:
     """Group finding counts and risk by a UnifiedFinding field or extra attribute."""
 

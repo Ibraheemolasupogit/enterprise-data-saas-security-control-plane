@@ -3,6 +3,7 @@ project:
   environment: local
   storage_path: data/local/security_control_plane.sqlite
   database_url: sqlite:///data/local/security_control_plane.sqlite
+  output_dir: outputs
 
 runtime:
   use_offline_samples_only: true
