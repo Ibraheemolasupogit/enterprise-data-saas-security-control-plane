@@ -47,3 +47,39 @@ Milestone 9D uses the existing `lifecycle_status`, `verification_status`, `closu
 - status
 
 Only approved, non-expired exceptions can support risk acceptance.
+
+## Threat Model Mapping
+
+Milestone 9E keeps `ThreatModelRisk` as the design-review source model and maps it into `ProductSecurityFinding` when the risk needs to enter Product Security remediation.
+
+Key source fields on `ThreatModelRisk`:
+
+- `threat_id`
+- `asset`
+- `data_flow`
+- `trust_boundary`
+- `threat_category`
+- `threat_scenario`
+- `affected_component`
+- `likelihood`
+- `impact`
+- `existing_controls`
+- `required_controls`
+- `residual_risk`
+- `owner`
+- `squad`
+- `application`
+- `service`
+- `status`
+
+The mapping preserves ownership and product context while converting design-language fields into remediation-language fields:
+
+- required controls become remediation guidance
+- owner becomes technical, risk, and remediation owner
+- affected component becomes component
+- asset becomes resource
+- likelihood and impact determine normalised severity
+- trust boundary can infer internet exposure
+- residual risk is retained for exception and acceptance context
+
+For coverage analysis, `required_controls` and `owner` may be absent. Missing values are intentional signals that a threat-model record is not yet remediation-ready.

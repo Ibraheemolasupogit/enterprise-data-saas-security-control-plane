@@ -25,9 +25,9 @@ class ThreatModelRisk(BaseModel):
     likelihood: Likelihood
     impact: Impact
     existing_controls: str | None = None
-    required_controls: str
+    required_controls: str | None = None
     residual_risk: str | None = None
-    owner: str
+    owner: str | None = None
     squad: str
     application: str
     service: str
@@ -38,8 +38,6 @@ class ThreatModelRisk(BaseModel):
         "asset",
         "threat_category",
         "threat_scenario",
-        "required_controls",
-        "owner",
         "squad",
         "application",
         "service",
@@ -51,4 +49,3 @@ class ThreatModelRisk(BaseModel):
         if not value or not value.strip():
             raise ValueError("required text field must not be blank")
         return value
-

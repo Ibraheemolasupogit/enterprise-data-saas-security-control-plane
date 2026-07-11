@@ -25,3 +25,21 @@ Milestone 9B adds offline adapters for local synthetic scanner records and a nor
 Milestone 9C adds deterministic deduplication and contextual prioritisation for validated `ProductSecurityFinding` objects. Duplicate grouping preserves contributing source tools and chooses a deterministic primary finding. Contextual risk scoring makes risk decisions explainable by combining scanner severity with product context instead of relying on scanner severity alone.
 
 Milestone 9D adds lifecycle and exception governance. A finding cannot jump from detection straight to closure, resolved findings require verification evidence before verification, verified findings require closure evidence before closure, and risk acceptance requires a valid approved exception. Failed verification can reopen findings back to `assigned` or `in_remediation`.
+
+Milestone 9E adds threat-model and secure design review integration into the in-memory Product Security workflow. Design risks are loaded from offline JSON, represented as `ThreatModelRisk`, mapped into `ProductSecurityFinding`, and then can use the same contextual risk, priority, SLA, lifecycle, verification, and exception helpers as scanner findings.
+
+The shift-left workflow now supports both implementation findings and design findings:
+
+```text
+Threat model or secure design review
+  -> design risk record
+  -> ThreatModelRisk validation
+  -> ProductSecurityFinding mapping
+  -> required controls as remediation guidance
+  -> owner and squad preservation
+  -> contextual risk and priority
+  -> remediation SLA
+  -> verification and closure evidence
+```
+
+Coverage helpers also identify design risks with missing required controls or missing owners. This keeps design review output actionable instead of leaving it as untracked narrative documentation.

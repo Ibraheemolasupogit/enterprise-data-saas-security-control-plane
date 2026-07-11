@@ -35,3 +35,11 @@ Milestone 9D adds in-memory lifecycle governance for Product Security findings. 
 Closure is deliberately controlled: a finding must be verified before it can be closed, and closure evidence is required. Risk acceptance is also controlled: only approved, non-expired exceptions with an approver, business justification, technical mitigation, expiry date, residual risk, and risk owner can move a finding into `risk_accepted`.
 
 Expired exceptions can be listed deterministically using an explicit evaluation date. This milestone still does not write outputs, update SQLite, or change the dashboard.
+
+## Milestone 9E Threat Models And Secure Design Reviews
+
+Milestone 9E adds an offline threat-model integration layer for Product Security. It loads deterministic threat-model and secure design review JSON, validates records as `ThreatModelRisk`, maps design risks into `ProductSecurityFinding`, and surfaces missing owners or missing required controls.
+
+This matters because mature Product Security programs should track more than scanner output. Design risks, abuse cases, missing controls, trust-boundary weaknesses, and residual risk need the same ownership, prioritisation, SLA, verification, and exception governance as implementation vulnerabilities.
+
+The 9E implementation remains in-memory and offline. It does not change the main pipeline, SQLite storage, generated reports, Streamlit dashboard, or live connector strategy.
