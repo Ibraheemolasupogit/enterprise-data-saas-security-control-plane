@@ -29,3 +29,21 @@ Priority bands:
 - `P2`: 40-69
 - `P3`: 10-39
 - `P4`: 0-9
+
+## Lifecycle And Exceptions
+
+Milestone 9D uses the existing `lifecycle_status`, `verification_status`, `closure_evidence`, `exception_id`, `exception_expiry`, and `residual_risk` fields on `ProductSecurityFinding`.
+
+`ProductSecurityException` records approval context for risk acceptance:
+
+- exception identifier
+- finding identifier
+- business justification
+- technical mitigation
+- risk owner
+- approver
+- expiry date
+- residual risk
+- status
+
+Only approved, non-expired exceptions can support risk acceptance.
