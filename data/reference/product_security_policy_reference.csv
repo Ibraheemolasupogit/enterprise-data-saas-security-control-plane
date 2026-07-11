@@ -1,0 +1,6 @@
+policy_id,title,tool_category,framework_reference
+PSDLC-001,Source code must be scanned before release,SAST,OWASP SAMM Verification
+PSDLC-002,Dependencies must be assessed for known vulnerabilities,SCA,OWASP ASVS V14
+PSDLC-003,Infrastructure definitions must be checked before deployment,IaC Scanning,OWASP SAMM Design
+PSDLC-004,Threat model risks must enter remediation tracking,Threat Modelling,OWASP SAMM Design
+

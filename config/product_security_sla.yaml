@@ -1,0 +1,20 @@
+sla_days:
+  Critical:
+    P0: 3
+    P1: 7
+  High:
+    P1: 14
+    P2: 30
+  Medium:
+    P2: 45
+    P3: 60
+  Low:
+    P3: 90
+  Info:
+    P4: 180
+
+exception_review:
+  default_review_days: 90
+  require_risk_owner: true
+  require_approver: true
+

@@ -1,0 +1,14 @@
+security_champions:
+  - squad: identity-platform
+    application: customer-identity-portal
+    security_champion: alex.securitychampion@example.invalid
+    backup_champion: backup.identity@example.invalid
+  - squad: data-access
+    application: data-access-api
+    security_champion: taylor.securitychampion@example.invalid
+    backup_champion: backup.data@example.invalid
+  - squad: platform-engineering
+    application: deployment-platform
+    security_champion: jordan.securitychampion@example.invalid
+    backup_champion: backup.platform@example.invalid
+

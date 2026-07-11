@@ -1,0 +1,5 @@
+application,product,asset_criticality,data_sensitivity,internet_exposure
+customer-identity-portal,Customer Identity,High,Confidential,true
+data-access-api,Data Access,High,Confidential,true
+deployment-platform,Platform Engineering,Medium,Internal,false
+

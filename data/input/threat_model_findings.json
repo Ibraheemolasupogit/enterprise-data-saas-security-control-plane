@@ -1,0 +1,22 @@
+[
+  {
+    "threat_id": "TM-001",
+    "asset": "customer-profile-data",
+    "data_flow": "browser to profile-service API",
+    "trust_boundary": "public internet to application edge",
+    "threat_category": "Spoofing",
+    "threat_scenario": "Attacker attempts to access another user's profile by changing an object identifier.",
+    "affected_component": "profile-service",
+    "likelihood": "Medium",
+    "impact": "High",
+    "existing_controls": "Authentication and request logging",
+    "required_controls": "Object-level authorisation and automated regression tests",
+    "residual_risk": "Medium",
+    "owner": "identity-tech-owner@example.invalid",
+    "squad": "identity-platform",
+    "application": "customer-identity-portal",
+    "service": "profile-service",
+    "status": "open"
+  }
+]
+

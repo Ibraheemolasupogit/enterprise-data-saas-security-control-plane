@@ -1,0 +1,22 @@
+# DevSecOps Workflow
+
+The future Product Security workflow is expected to support:
+
+```text
+Application security tool or pipeline
+  -> raw security finding
+  -> schema validation
+  -> normalisation
+  -> deduplication
+  -> contextual risk enrichment
+  -> prioritisation
+  -> squad ownership
+  -> remediation SLA
+  -> exception handling
+  -> verification
+  -> closure evidence
+  -> reporting
+```
+
+Milestone 9A only adds schema, configuration, deterministic sample data, and documentation skeletons. It does not run scanners, connect to CI/CD systems, or modify the current pipeline.
+

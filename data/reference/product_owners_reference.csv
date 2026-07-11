@@ -1,0 +1,5 @@
+product,application,service,squad,technical_owner,risk_owner,remediation_owner
+Customer Identity,customer-identity-portal,profile-service,identity-platform,identity-tech-owner@example.invalid,identity-risk-owner@example.invalid,identity-platform
+Data Access,data-access-api,query-service,data-access,data-tech-owner@example.invalid,data-risk-owner@example.invalid,data-access
+Platform Engineering,deployment-platform,release-service,platform-engineering,platform-tech-owner@example.invalid,platform-risk-owner@example.invalid,platform-engineering
+

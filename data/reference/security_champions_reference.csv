@@ -1,0 +1,5 @@
+squad,application,security_champion,backup_champion
+identity-platform,customer-identity-portal,alex.securitychampion@example.invalid,backup.identity@example.invalid
+data-access,data-access-api,taylor.securitychampion@example.invalid,backup.data@example.invalid
+platform-engineering,deployment-platform,jordan.securitychampion@example.invalid,backup.platform@example.invalid
+

@@ -1,0 +1,33 @@
+policy_mappings:
+  - policy_id: PSDLC-001
+    title: Source code must be scanned before release
+    applies_to:
+      - SAST
+      - Secret Scanning
+    framework_refs:
+      owasp_samm: Verification
+      owasp_asvs: V14
+  - policy_id: PSDLC-002
+    title: Third-party dependencies must be assessed for known vulnerabilities
+    applies_to:
+      - SCA
+      - Container Scanning
+    framework_refs:
+      owasp_samm: Implementation
+      owasp_asvs: V14
+  - policy_id: PSDLC-003
+    title: Cloud and infrastructure definitions must be reviewed before deployment
+    applies_to:
+      - IaC Scanning
+    framework_refs:
+      owasp_samm: Design
+      owasp_asvs: V1
+  - policy_id: PSDLC-004
+    title: Threat model and secure design risks must enter remediation tracking
+    applies_to:
+      - Threat Modelling
+      - Secure Design Review
+    framework_refs:
+      owasp_samm: Design
+      owasp_asvs: V1
+

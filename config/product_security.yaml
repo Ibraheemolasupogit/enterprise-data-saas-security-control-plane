@@ -1,0 +1,38 @@
+product_security:
+  enabled: false
+  mode: offline
+  description: Offline Product Security and DevSecOps findings foundation.
+
+offline_sources:
+  - source_tool: semgrep
+    tool_category: SAST
+    input_path: data/input/sast_findings.json
+  - source_tool: pip-audit
+    tool_category: SCA
+    input_path: data/input/sca_findings.json
+  - source_tool: gitleaks
+    tool_category: Secret Scanning
+    input_path: data/input/secret_scan_findings.json
+  - source_tool: checkov
+    tool_category: IaC Scanning
+    input_path: data/input/iac_findings.json
+  - source_tool: trivy
+    tool_category: Container Scanning
+    input_path: data/input/container_findings.json
+  - source_tool: owasp-zap
+    tool_category: DAST
+    input_path: data/input/dast_findings.json
+  - source_tool: api-security-test
+    tool_category: API Security Testing
+    input_path: data/input/api_security_findings.json
+  - source_tool: threat-model
+    tool_category: Threat Modelling
+    input_path: data/input/threat_model_findings.json
+  - source_tool: secure-design-review
+    tool_category: Secure Design Review
+    input_path: data/input/secure_design_review_findings.json
+
+runtime:
+  use_synthetic_data_only: true
+  external_tools_enabled: false
+
