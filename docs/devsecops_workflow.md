@@ -21,3 +21,5 @@ Application security tool or pipeline
 Milestone 9A only adds schema, configuration, deterministic sample data, and documentation skeletons. It does not run scanners, connect to CI/CD systems, or modify the current pipeline.
 
 Milestone 9B adds offline adapters for local synthetic scanner records and a normalisation router for Product Security sources. It still does not execute scanners, call external APIs, deduplicate findings, calculate contextual risk, or write product-security outputs.
+
+Milestone 9C adds deterministic deduplication and contextual prioritisation for validated `ProductSecurityFinding` objects. Duplicate grouping preserves contributing source tools and chooses a deterministic primary finding. Contextual risk scoring makes risk decisions explainable by combining scanner severity with product context instead of relying on scanner severity alone.
