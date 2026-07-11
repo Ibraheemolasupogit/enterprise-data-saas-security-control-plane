@@ -16,3 +16,6 @@ The domain is intended to represent findings from:
 
 All current data is deterministic synthetic sample data. No live tools or external APIs are called.
 
+## Milestone 9B Adapter Layer
+
+Milestone 9B adds offline source adapters and normalisation helpers for synthetic AppSec findings. The adapters convert local JSON records into `ProductSecurityFinding` objects only. They still do not integrate Product Security findings into the main pipeline, SQLite storage, reports, or dashboard.

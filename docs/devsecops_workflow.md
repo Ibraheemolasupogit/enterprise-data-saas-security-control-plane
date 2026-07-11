@@ -20,3 +20,4 @@ Application security tool or pipeline
 
 Milestone 9A only adds schema, configuration, deterministic sample data, and documentation skeletons. It does not run scanners, connect to CI/CD systems, or modify the current pipeline.
 
+Milestone 9B adds offline adapters for local synthetic scanner records and a normalisation router for Product Security sources. It still does not execute scanners, call external APIs, deduplicate findings, calculate contextual risk, or write product-security outputs.
