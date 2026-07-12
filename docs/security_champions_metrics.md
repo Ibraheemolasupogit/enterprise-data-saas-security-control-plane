@@ -19,6 +19,21 @@ The scorecard includes:
 
 These metrics are useful for portfolio storytelling because they show that Product Security is not only scanner output. The model links vulnerabilities and design risks to squads, owners, champions, and remediation accountability.
 
+Milestone 9G adds reusable metric helpers in `src/security_control_plane/product_security/champions/metrics.py` and a Streamlit Product Security page that displays the squad scorecard.
+
+The helper functions calculate:
+
+- security champion coverage percentage
+- findings by squad
+- overdue findings by squad
+- open Critical/High findings by squad
+- owner assignment rate
+- verification completion rate
+- squads without named security champions
+- repeated vulnerability categories
+
+Squads can use these outputs to understand which services need remediation focus, which issues are overdue, where ownership is missing, and whether verification is keeping pace with vulnerability closure.
+
 Current limitations:
 
 - all data is synthetic and offline

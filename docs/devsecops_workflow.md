@@ -65,3 +65,18 @@ scripts/run_product_security_pipeline.sh
 ```
 
 This path is standalone. It does not call real scanners, does not connect to CI/CD, does not open tickets, and does not change the main enterprise SaaS/IAM/data-platform pipeline.
+
+Milestone 9G adds dashboard visibility for the offline Product Security workflow:
+
+```text
+Product Security artifacts in outputs/product_security/
+  -> Product Security dashboard page
+  -> executive KPIs
+  -> squad and Security Champions metrics
+  -> source tool and vulnerability category views
+  -> threat-model governance views
+  -> remediation and verification views
+  -> control coverage and evidence manifest review
+```
+
+This gives the portfolio a product-embedded security operating model: findings are not only technical defects, they are tied to squads, champions, owners, verification status, remediation timelines, and secure SDLC controls.
