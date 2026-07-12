@@ -43,3 +43,28 @@ Milestone 9E adds an offline threat-model integration layer for Product Security
 This matters because mature Product Security programs should track more than scanner output. Design risks, abuse cases, missing controls, trust-boundary weaknesses, and residual risk need the same ownership, prioritisation, SLA, verification, and exception governance as implementation vulnerabilities.
 
 The 9E implementation remains in-memory and offline. It does not change the main pipeline, SQLite storage, generated reports, Streamlit dashboard, or live connector strategy.
+
+## Milestone 9F Deterministic Outputs And Evidence
+
+Milestone 9F adds a standalone Product Security artifact pipeline at `src/security_control_plane/product_security/pipeline.py`.
+
+The pipeline is additive. It does not replace the SaaS, IAM, and data-platform pipeline, and it does not change the existing dashboard or core reports. It loads configured offline Product Security inputs, maps scanner and design-review records into `ProductSecurityFinding`, applies fingerprinting, duplicate grouping, contextual risk, priority, and SLA assignment, then writes deterministic Product Security artifacts.
+
+Generated outputs are written under `outputs/product_security/`:
+
+- normalised Product Security findings in JSON and CSV
+- risk register
+- remediation register
+- security exceptions
+- threat-model risk register
+- squad security scorecard
+- overdue findings
+- secure SDLC control coverage
+- evidence manifest with checksums
+
+Generated reports are written under `reports/product_security/`:
+
+- `product_security_summary.md`
+- `product_security_risk_register.md`
+
+All artifacts are generated from synthetic offline data. No scanner, cloud, SaaS, GitHub, ticketing, or external API integration is used.

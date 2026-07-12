@@ -1,0 +1,33 @@
+# Product Security Risk Register
+
+This register is generated from deterministic offline Product Security sample data. It is not connected to live scanners, cloud services, SaaS platforms, source control systems, or ticketing systems.
+
+## Risk Register
+
+| Priority | Risk | Severity | Finding | Application | Service | Squad | Source | Fingerprint |
+| --- | ---: | --- | --- | --- | --- | --- | --- | --- |
+{% for row in risk_register %}
+| {{ row.priority }} | {{ row.risk_score }} | {{ row.normalised_severity }} | {{ row.finding_id }} | {{ row.application or "Unassigned" }} | {{ row.service or "Unassigned" }} | {{ row.squad or "Unassigned" }} | {{ row.source_tool }} | {{ row.fingerprint }} |
+{% else %}
+| n/a | 0 | n/a | No findings | n/a | n/a | n/a | n/a | n/a |
+{% endfor %}
+
+## Remediation Register
+
+| Priority | SLA | Finding | Owner | Squad | Due Date | Guidance |
+| --- | --- | --- | --- | --- | --- | --- |
+{% for row in remediation_register %}
+| {{ row.priority }} | {{ row.sla_status }} | {{ row.finding_id }} | {{ row.remediation_owner or "Unassigned" }} | {{ row.squad or "Unassigned" }} | {{ row.due_date or "n/a" }} | {{ row.remediation_guidance or "n/a" }} |
+{% else %}
+| n/a | n/a | No findings | n/a | n/a | n/a | n/a |
+{% endfor %}
+
+## Control Coverage
+
+| Control | OWASP Category | CWE | Policy | Finding Count | Status |
+| --- | --- | --- | --- | ---: | --- |
+{% for row in control_coverage %}
+| {{ row.secure_sdlc_control }} | {{ row.owasp_category or "n/a" }} | {{ row.cwe or "n/a" }} | {{ row.internal_policy }} | {{ row.finding_count }} | {{ row.coverage_status }} |
+{% else %}
+| n/a | n/a | n/a | n/a | 0 | n/a |
+{% endfor %}

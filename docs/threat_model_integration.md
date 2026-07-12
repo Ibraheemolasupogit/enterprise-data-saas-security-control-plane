@@ -61,3 +61,19 @@ These helpers make it possible to surface weak threat-model records before integ
 
 Milestone 9E does not integrate Product Security design risks into the main control-plane pipeline, SQLite storage, dashboard pages, generated reports, or security champions metrics. The implementation is intentionally offline and in-memory so the Product Security domain can mature without changing the existing enterprise SaaS/IAM/data-platform MVP.
 
+## Milestone 9F Outputs
+
+Milestone 9F uses the threat-model ingestion and mapping layer in the standalone Product Security artifact pipeline.
+
+Design risks now appear in:
+
+- `outputs/product_security/threat-model-risk-register.json`
+- `outputs/product_security/normalised-product-security-findings.json`
+- `outputs/product_security/product-security-risk-register.json`
+- `outputs/product_security/product-security-control-coverage.json`
+- `reports/product_security/product_security_summary.md`
+- `reports/product_security/product_security_risk_register.md`
+
+The threat-model register preserves design-review fields such as asset, data flow, trust boundary, threat category, scenario, affected component, likelihood, impact, required controls, residual risk, owner, squad, application, service, and status. It also includes the mapped Product Security finding ID for traceability.
+
+Threat-model coverage is included in the control coverage artifact so missing required controls and missing ownership can be treated as Product Security governance gaps.

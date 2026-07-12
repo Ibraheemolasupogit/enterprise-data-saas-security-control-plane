@@ -1,0 +1,132 @@
+# Product Security Offline Summary
+
+This report uses synthetic offline Product Security data only. No live scanner, cloud, SaaS, repository, ticketing, or external API integration is used. Outputs are deterministic and reproducible.
+
+## Run Summary
+
+- Total findings: {{ summary.total_findings }}
+- Open findings: {{ summary.open_findings }}
+- Critical/High findings: {{ summary.critical_high_findings }}
+- Overdue findings: {{ summary.overdue_findings }}
+- Applications represented: {{ summary.application_count }}
+- Squads represented: {{ summary.squad_count }}
+
+## Highest-Risk Application Findings
+
+| Priority | Risk | Finding | Application | Squad | Source |
+| --- | ---: | --- | --- | --- | --- |
+{% for row in highest_risk_findings %}
+| {{ row.priority }} | {{ row.risk_score }} | {{ row.finding_id }} - {{ row.title }} | {{ row.application or "Unassigned" }} | {{ row.squad or "Unassigned" }} | {{ row.source_tool }} |
+{% else %}
+| n/a | 0 | No findings | n/a | n/a | n/a |
+{% endfor %}
+
+## Internet-Facing Critical And High Findings
+
+| Finding | Severity | Application | Endpoint/Resource | Due Date |
+| --- | --- | --- | --- | --- |
+{% for row in internet_facing_critical_high %}
+| {{ row.finding_id }} | {{ row.normalised_severity }} | {{ row.application or "Unassigned" }} | {{ row.endpoint or row.resource or row.component or "n/a" }} | {{ row.due_date or "n/a" }} |
+{% else %}
+| n/a | n/a | n/a | n/a | n/a |
+{% endfor %}
+
+## Overdue Remediation
+
+| Finding | Priority | Owner | Squad | Due Date |
+| --- | --- | --- | --- | --- |
+{% for row in overdue_findings %}
+| {{ row.finding_id }} | {{ row.priority }} | {{ row.remediation_owner or "Unassigned" }} | {{ row.squad or "Unassigned" }} | {{ row.due_date or "n/a" }} |
+{% else %}
+| n/a | n/a | n/a | n/a | n/a |
+{% endfor %}
+
+## Expiring Exceptions
+
+| Exception | Finding | Expiry | Residual Risk |
+| --- | --- | --- | --- |
+{% for row in expiring_exceptions %}
+| {{ row.exception_id }} | {{ row.finding_id }} | {{ row.exception_expiry }} | {{ row.residual_risk or "n/a" }} |
+{% else %}
+| n/a | n/a | n/a | n/a |
+{% endfor %}
+
+## Repeated Vulnerability Categories
+
+| Category | Finding Count |
+| --- | ---: |
+{% for row in repeated_vulnerability_categories %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% else %}
+| n/a | 0 |
+{% endfor %}
+
+## Findings By Application
+
+| Application | Finding Count |
+| --- | ---: |
+{% for row in findings_by_application %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% endfor %}
+
+## Findings By Squad
+
+| Squad | Finding Count |
+| --- | ---: |
+{% for row in findings_by_squad %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% endfor %}
+
+## Findings By Source Tool
+
+| Source Tool | Finding Count |
+| --- | ---: |
+{% for row in findings_by_source_tool %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% endfor %}
+
+## Findings By OWASP Category
+
+| OWASP Category | Finding Count |
+| --- | ---: |
+{% for row in findings_by_owasp %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% endfor %}
+
+## Findings By CWE
+
+| CWE | Finding Count |
+| --- | ---: |
+{% for row in findings_by_cwe %}
+| {{ row.value }} | {{ row.finding_count }} |
+{% endfor %}
+
+## Threat-Model Risks Without Implemented Controls
+
+| Threat ID | Application | Scenario | Owner |
+| --- | --- | --- | --- |
+{% for row in threat_model_risks_without_controls %}
+| {{ row.threat_id }} | {{ row.application or "Unassigned" }} | {{ row.threat_scenario }} | {{ row.owner or "Unassigned" }} |
+{% else %}
+| n/a | n/a | n/a | n/a |
+{% endfor %}
+
+## Findings Awaiting Verification
+
+| Finding | Lifecycle | Verification Status | Squad |
+| --- | --- | --- | --- |
+{% for row in findings_awaiting_verification %}
+| {{ row.finding_id }} | {{ row.lifecycle_status }} | {{ row.verification_status }} | {{ row.squad or "Unassigned" }} |
+{% else %}
+| n/a | n/a | n/a | n/a |
+{% endfor %}
+
+## Security Champion Coverage
+
+| Squad | Champion | Applications | Findings |
+| --- | --- | ---: | ---: |
+{% for row in squad_scorecard %}
+| {{ row.squad }} | {{ row.security_champion or "Unassigned" }} | {{ row.application_count }} | {{ row.total_findings }} |
+{% else %}
+| n/a | n/a | 0 | 0 |
+{% endfor %}

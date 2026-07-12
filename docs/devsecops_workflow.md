@@ -43,3 +43,25 @@ Threat model or secure design review
 ```
 
 Coverage helpers also identify design risks with missing required controls or missing owners. This keeps design review output actionable instead of leaving it as untracked narrative documentation.
+
+Milestone 9F adds an offline artifact generation path:
+
+```text
+Configured offline Product Security inputs
+  -> scanner adapters and threat-model/design-review ingestion
+  -> ProductSecurityFinding records
+  -> deterministic fingerprints and duplicate groups
+  -> contextual risk, priority, and SLA assignment
+  -> risk, remediation, exception, threat-model, squad, and coverage registers
+  -> CSV/JSON outputs
+  -> Markdown reports
+  -> evidence manifest with checksums
+```
+
+The script runner is:
+
+```bash
+scripts/run_product_security_pipeline.sh
+```
+
+This path is standalone. It does not call real scanners, does not connect to CI/CD, does not open tickets, and does not change the main enterprise SaaS/IAM/data-platform pipeline.

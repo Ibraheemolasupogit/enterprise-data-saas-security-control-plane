@@ -27,3 +27,22 @@ Do not commit:
 - Screenshots containing customer or internal data.
 
 The current repository is designed around offline sample data so it can be reviewed safely.
+
+## Product Security Artifacts
+
+Milestone 9F adds a standalone Product Security artifact path:
+
+- `outputs/product_security/`
+- `reports/product_security/`
+
+These directories are also ignored by Git through the existing `outputs/*` and `reports/*` rules.
+
+Generated Product Security artifacts include deterministic JSON/CSV registers, markdown reports, and an evidence manifest with checksums. They are useful during local review, demos, and screenshot capture, but should not be committed directly unless a curated synthetic sample is copied into `outputs/sample/` or `reports/sample/`.
+
+Before publishing sample artifacts, review them for:
+
+- synthetic-only application names
+- no real repository names
+- no real owners or employee identities
+- no secrets or token-like values
+- no customer, tenant, account, or environment identifiers
