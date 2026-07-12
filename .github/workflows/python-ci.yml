@@ -20,6 +20,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Run tests
-        run: pytest
-
+      - name: Run quality checks
+        run: make quality
+      - name: Run Product Security pipeline and evidence checks
+        run: make product-security-ci

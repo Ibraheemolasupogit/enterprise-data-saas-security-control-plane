@@ -83,3 +83,9 @@ The mapping preserves ownership and product context while converting design-lang
 - residual risk is retained for exception and acceptance context
 
 For coverage analysis, `required_controls` and `owner` may be absent. Missing values are intentional signals that a threat-model record is not yet remediation-ready.
+
+## Final Packaging
+
+The Product Security model remains separate from `UnifiedFinding` in the final packaged version. That separation keeps the original enterprise SaaS/IAM/data-platform control plane stable while allowing Product Security to model developer-centric context such as repository, branch, package, image, endpoint, CWE, OWASP category, security champion, verification state, exception state, and closure evidence.
+
+Generated registers and dashboard views use serialised `ProductSecurityFinding` rows plus deterministic fingerprints. Source traceability is retained through `source_tool`, `source_reference`, `finding_id`, and `fingerprint`.

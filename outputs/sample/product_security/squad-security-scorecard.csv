@@ -1,0 +1,4 @@
+squad,security_champion,application_count,total_findings,open_findings,critical_high_findings,overdue_findings,mean_risk_score,percentage_findings_with_owner,verification_completion_rate
+data-access,taylor.securitychampion@example.invalid,1,3,3,3,0,87.33,100.0,0.0
+identity-platform,alex.securitychampion@example.invalid,1,4,4,2,0,71.0,100.0,0.0
+platform-engineering,jordan.securitychampion@example.invalid,1,2,2,1,0,71.5,100.0,0.0

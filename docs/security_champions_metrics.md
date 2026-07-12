@@ -40,3 +40,11 @@ Current limitations:
 - no ticketing data is used
 - no real sprint, deployment, or ownership system is connected
 - verification completion depends only on the local sample finding fields
+
+Final packaging exposes the Security Champions metrics in three places:
+
+- `outputs/product_security/squad-security-scorecard.csv`
+- `reports/product_security/product_security_summary.md`
+- the `Product Security` Streamlit dashboard page
+
+This lets the portfolio show how security can be embedded into product squads without claiming a live organisational rollout.

@@ -80,3 +80,14 @@ Product Security artifacts in outputs/product_security/
 ```
 
 This gives the portfolio a product-embedded security operating model: findings are not only technical defects, they are tied to squads, champions, owners, verification status, remediation timelines, and secure SDLC controls.
+
+Milestone 9H adds the final local operating commands:
+
+```bash
+make product-security
+make verify-product-security-evidence
+make product-security-ci
+python3 -m security_control_plane.cli product-security
+```
+
+These commands make the offline DevSecOps workflow repeatable in local development and CI without introducing live scanners or external integrations.

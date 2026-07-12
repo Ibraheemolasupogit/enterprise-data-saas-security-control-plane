@@ -1,0 +1,42 @@
+[
+  {
+    "affected_component": "design",
+    "application": "customer-identity-portal",
+    "asset": "customer-identity-portal",
+    "data_flow": null,
+    "existing_controls": null,
+    "impact": "Medium",
+    "likelihood": "Medium",
+    "mapped_finding_id": "APPSEC-SDR-001",
+    "owner": "identity-tech-owner@example.invalid",
+    "required_controls": "Document abuse cases and add validation checks before launch.",
+    "residual_risk": null,
+    "service": "frontend",
+    "squad": "identity-platform",
+    "status": "triaged",
+    "threat_category": "missing_abuse_case_review",
+    "threat_id": "APPSEC-SDR-001",
+    "threat_scenario": "Synthetic secure design review finding for release readiness.",
+    "trust_boundary": null
+  },
+  {
+    "affected_component": "profile-service",
+    "application": "customer-identity-portal",
+    "asset": "customer-profile-data",
+    "data_flow": "browser to profile-service API",
+    "existing_controls": "Authentication and request logging",
+    "impact": "High",
+    "likelihood": "Medium",
+    "mapped_finding_id": "TM-001",
+    "owner": "identity-tech-owner@example.invalid",
+    "required_controls": "Object-level authorisation and automated regression tests",
+    "residual_risk": "Medium",
+    "service": "profile-service",
+    "squad": "identity-platform",
+    "status": "open",
+    "threat_category": "Spoofing",
+    "threat_id": "TM-001",
+    "threat_scenario": "Attacker attempts to access another user's profile by changing an object identifier.",
+    "trust_boundary": "public internet to application edge"
+  }
+]

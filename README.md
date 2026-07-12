@@ -99,6 +99,12 @@ python3 -m pytest
 python3 -m ruff check .
 ```
 
+Or use the Makefile:
+
+```bash
+make quality
+```
+
 ## Run The Offline Pipeline
 
 ```bash
@@ -116,6 +122,53 @@ PYTHONPATH=src streamlit run dashboard/streamlit_app.py
 ```
 
 The dashboard reads generated CSV files from `outputs/`.
+
+## Product Security And DevSecOps Augmentation
+
+The Product Security domain is an additive extension to the original SaaS/IAM/data-platform control plane. It demonstrates shift-left security engineering, CI/CD security control ingestion, developer-owned remediation, threat-model follow-up, exception governance, and Security Champions enablement.
+
+Supported offline Product Security inputs include:
+
+- SAST findings
+- software composition analysis findings
+- secret scanning findings
+- infrastructure-as-code findings
+- container findings
+- DAST findings
+- API security findings
+- threat-model risks
+- secure design review risks
+
+These inputs normalise into a dedicated `ProductSecurityFinding` model. The model keeps scanner context, application/service/repository metadata, OWASP/CWE fields, ownership fields, lifecycle status, verification state, exception context, and source traceability.
+
+The Product Security pipeline applies deterministic fingerprints, duplicate grouping, contextual risk scoring, priority assignment, SLA dates, threat-model mapping, squad ownership summaries, control coverage, markdown reporting, and an evidence manifest with checksums.
+
+Run the standalone Product Security path:
+
+```bash
+make product-security
+make verify-product-security-evidence
+make product-security-ci
+```
+
+Or call the CLI directly:
+
+```bash
+PYTHONPATH=src python3 -m security_control_plane.cli product-security
+```
+
+The Product Security dashboard page reads generated files under `outputs/product_security/`. Launch the dashboard after running both pipelines:
+
+```bash
+PYTHONPATH=src streamlit run dashboard/streamlit_app.py
+```
+
+Product Security runtime outputs remain ignored. Curated synthetic examples live under:
+
+- `outputs/sample/product_security/`
+- `reports/sample/product_security/`
+
+Limitations remain intentional: all Product Security data is synthetic and offline, no live scanners are required, no ticketing workflow is connected, and this is not a production deployment.
 
 ## Generated Outputs
 
@@ -138,6 +191,23 @@ Local database:
 
 - `data/local/security_control_plane.sqlite`
 
+Product Security outputs:
+
+- `outputs/product_security/normalised-product-security-findings.json`
+- `outputs/product_security/normalised-product-security-findings.csv`
+- `outputs/product_security/product-security-risk-register.json`
+- `outputs/product_security/product-security-remediation-register.csv`
+- `outputs/product_security/security-exceptions.json`
+- `outputs/product_security/threat-model-risk-register.json`
+- `outputs/product_security/squad-security-scorecard.csv`
+- `outputs/product_security/product-security-control-coverage.json`
+- `outputs/product_security/product-security-evidence-manifest.json`
+
+Product Security reports:
+
+- `reports/product_security/product_security_summary.md`
+- `reports/product_security/product_security_risk_register.md`
+
 Generated runtime files are intentionally ignored by Git. See [docs/sample_artifacts.md](docs/sample_artifacts.md).
 
 ## Project Limitations
@@ -146,6 +216,7 @@ This is an offline portfolio MVP, not a production deployment.
 
 - No live API connectors are implemented.
 - No real Microsoft Graph, Snowflake, Salesforce, Dataiku, GitHub, or SaaS API calls are made.
+- No real Product Security scanners, repositories, CI/CD systems, or ticketing systems are connected.
 - No real organisation data, tenant IDs, user data, tokens, or credentials are included.
 - SQLite is used for local persistence, not production-scale storage.
 - Risk scoring is intentionally simple and explainable.
@@ -169,6 +240,7 @@ This project demonstrates:
 - Python package structure, Pydantic validation, SQLAlchemy storage, Typer CLI, Jinja2 reporting, and Streamlit dashboards.
 - Compliance-aware reporting mapped to CIS, NIST, ISO-style, and financial-services language.
 - Remediation logic that bridges engineering workflows and stakeholder reporting.
+- Product Security and DevSecOps modelling across scanners, threat models, secure design reviews, exceptions, and Security Champions.
 - Practical judgement: the MVP is useful without pretending to be a finished enterprise platform.
 
 Strong interview framing:

@@ -31,9 +31,12 @@ outputs/*
 !outputs/sample/
 outputs/sample/*
 !outputs/sample/.gitkeep
+!outputs/sample/product_security/
+!outputs/sample/product_security/**
 reports/*
 !reports/.gitkeep
 !reports/sample/
 reports/sample/*
 !reports/sample/.gitkeep
-
+!reports/sample/product_security/
+!reports/sample/product_security/**

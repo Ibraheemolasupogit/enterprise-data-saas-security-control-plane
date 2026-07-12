@@ -46,3 +46,19 @@ Before publishing sample artifacts, review them for:
 - no real owners or employee identities
 - no secrets or token-like values
 - no customer, tenant, account, or environment identifiers
+
+## Curated Product Security Samples
+
+Milestone 9H adds curated synthetic examples under:
+
+- `outputs/sample/product_security/`
+- `reports/sample/product_security/`
+
+Runtime files under `outputs/product_security/` and `reports/product_security/` remain ignored. The sample folders are deliberately unignored so a reviewed, safe subset of deterministic Product Security outputs can be committed for portfolio review.
+
+Refresh the samples only after running:
+
+```bash
+make product-security
+make verify-product-security-evidence
+```

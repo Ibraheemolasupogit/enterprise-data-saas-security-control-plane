@@ -1,0 +1,46 @@
+[
+  {
+    "coverage_status": "Covered",
+    "cwe": "CWE-639",
+    "finding_count": 2,
+    "internal_policy": "PSDLC-001",
+    "owasp_category": "A01:2021-Broken Access Control",
+    "owner_coverage_percent": 100.0,
+    "remediation_playbook": "OWASP SAMM Verification",
+    "required_controls_coverage_percent": 100.0,
+    "secure_sdlc_control": "Source code must be scanned before release"
+  },
+  {
+    "coverage_status": "Covered",
+    "cwe": "CWE-79",
+    "finding_count": 2,
+    "internal_policy": "PSDLC-002",
+    "owasp_category": null,
+    "owner_coverage_percent": 100.0,
+    "remediation_playbook": "OWASP ASVS V14",
+    "required_controls_coverage_percent": 100.0,
+    "secure_sdlc_control": "Third-party dependencies must be assessed for known vulnerabilities"
+  },
+  {
+    "coverage_status": "Covered",
+    "cwe": null,
+    "finding_count": 1,
+    "internal_policy": "PSDLC-003",
+    "owasp_category": null,
+    "owner_coverage_percent": 100.0,
+    "remediation_playbook": "OWASP SAMM Design",
+    "required_controls_coverage_percent": 100.0,
+    "secure_sdlc_control": "Cloud and infrastructure definitions must be reviewed before deployment"
+  },
+  {
+    "coverage_status": "Covered",
+    "cwe": null,
+    "finding_count": 2,
+    "internal_policy": "PSDLC-004",
+    "owasp_category": null,
+    "owner_coverage_percent": 100.0,
+    "remediation_playbook": "OWASP SAMM Design",
+    "required_controls_coverage_percent": 100.0,
+    "secure_sdlc_control": "Threat model and secure design risks must enter remediation tracking"
+  }
+]

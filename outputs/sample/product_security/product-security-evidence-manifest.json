@@ -1,0 +1,84 @@
+{
+  "artifacts": [
+    {
+      "artifact_path": "outputs/product_security/product-security-control-coverage.json",
+      "artifact_type": "control_coverage_json",
+      "checksum": "3d1fd0fd4b546228875a1067d35616544a97a5b75a980a6dafcf0a1dd6e2c8cb",
+      "record_count": 4
+    },
+    {
+      "artifact_path": "outputs/product_security/normalised-product-security-findings.csv",
+      "artifact_type": "normalised_findings_csv",
+      "checksum": "454e79f929e7b827802f8479051bf618a09dc6af9c32845066e89f6df460d086",
+      "record_count": 9
+    },
+    {
+      "artifact_path": "outputs/product_security/normalised-product-security-findings.json",
+      "artifact_type": "normalised_findings_json",
+      "checksum": "8c560b4df3c083f10bbdeefb85370c7f7b8fccd510ac56fa781b3a16fc9eb759",
+      "record_count": 9
+    },
+    {
+      "artifact_path": "outputs/product_security/overdue-findings.csv",
+      "artifact_type": "overdue_findings_csv",
+      "checksum": "e93e3b835bc99d85c180d59e72c9f17179339770cf6e0379846523c96d705049",
+      "record_count": 0
+    },
+    {
+      "artifact_path": "reports/product_security/product_security_risk_register.md",
+      "artifact_type": "product_security_risk_register",
+      "checksum": "cd802a2b68932db49bca4f012e454d83ad05fb0ef510e2165cba98cb18570126",
+      "record_count": null
+    },
+    {
+      "artifact_path": "reports/product_security/product_security_summary.md",
+      "artifact_type": "product_security_summary",
+      "checksum": "a1a94952a76152a20dcb1e6d7f58ae61556e0f32b0094c22458a5fa27a078ff8",
+      "record_count": null
+    },
+    {
+      "artifact_path": "outputs/product_security/product-security-remediation-register.csv",
+      "artifact_type": "remediation_register_csv",
+      "checksum": "925b2acad673dfb9fe0fea2b1af9cbc4ee99673c32848d4b76e977a2784e0f8a",
+      "record_count": 9
+    },
+    {
+      "artifact_path": "outputs/product_security/product-security-risk-register.json",
+      "artifact_type": "risk_register_json",
+      "checksum": "9a6adc439bde58b6d49428c930479393c9795a870422add8db83b9a4a654b9f9",
+      "record_count": 9
+    },
+    {
+      "artifact_path": "outputs/product_security/security-exceptions.json",
+      "artifact_type": "security_exceptions_json",
+      "checksum": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "record_count": 0
+    },
+    {
+      "artifact_path": "outputs/product_security/squad-security-scorecard.csv",
+      "artifact_type": "squad_scorecard_csv",
+      "checksum": "009e959207d85ea2dc34741dfe1d51d71614c385bfe9087f0baeaca3986124cb",
+      "record_count": 3
+    },
+    {
+      "artifact_path": "outputs/product_security/threat-model-risk-register.json",
+      "artifact_type": "threat_model_register_json",
+      "checksum": "d66e676d4152184c22606d05e861be2de2c311deaa559e594111d18ae684dc5e",
+      "record_count": 2
+    }
+  ],
+  "generated_at": "2026-07-11T00:00:00+00:00",
+  "pipeline_name": "product-security-offline-pipeline",
+  "pipeline_version": "0.1.0",
+  "source_files_used": [
+    "data/input/api_security_findings.json",
+    "data/input/container_findings.json",
+    "data/input/dast_findings.json",
+    "data/input/iac_findings.json",
+    "data/input/sast_findings.json",
+    "data/input/sca_findings.json",
+    "data/input/secret_scan_findings.json",
+    "data/input/secure_design_review_findings.json",
+    "data/input/threat_model_findings.json"
+  ]
+}

@@ -77,3 +77,5 @@ Design risks now appear in:
 The threat-model register preserves design-review fields such as asset, data flow, trust boundary, threat category, scenario, affected component, likelihood, impact, required controls, residual risk, owner, squad, application, service, and status. It also includes the mapped Product Security finding ID for traceability.
 
 Threat-model coverage is included in the control coverage artifact so missing required controls and missing ownership can be treated as Product Security governance gaps.
+
+In the final packaged workflow, threat-model and secure design review outputs are visible in the Product Security dashboard, markdown reports, curated samples, and evidence manifest. This demonstrates follow-through from design risk identification to remediation ownership and verification without connecting to a live threat-modelling platform.

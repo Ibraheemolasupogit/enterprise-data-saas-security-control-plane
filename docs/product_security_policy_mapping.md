@@ -26,3 +26,5 @@ The coverage artifact includes:
 - threat-model owner coverage
 
 The current coverage status is deterministic and evidence-oriented. It shows whether local synthetic findings exist for a control area; it does not claim that a production control is fully implemented.
+
+Final packaging adds evidence verification for the generated Product Security artifacts. The policy coverage artifact is included in `product-security-evidence-manifest.json` with a checksum and record count, making it suitable for a recruiter-facing evidence-pack demonstration while remaining clearly synthetic.
